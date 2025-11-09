@@ -1,5 +1,5 @@
 import express from "express";
-import TikTokLiveConnection from "tiktok-live-connector";
+import { WebcastPushConnection } from "tiktok-live-connector";
 import OpenAI from "openai";
 import dotenv from "dotenv";
 
@@ -19,7 +19,7 @@ const openai = new OpenAI({
 // اسم حساب تيك توك بدون @
 const tiktokUsername = "elpacozz";
 
-const tiktok = new TikTokLiveConnection(tiktokUsername);
+const tiktok = new WebcastPushConnection(tiktokUsername);
 
 tiktok.connect().then(() => {
   console.log(`متصل على تيك توك: ${tiktokUsername}`);
